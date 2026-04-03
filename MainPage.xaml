@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:MusicVisualizer.Views"
+             x:Class="MusicVisualizer.MainPage"
+             Title="Music Visualizer"
+             BackgroundColor="#0A0A14">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="0">
+
+        <!-- ── Header ───────────────────────────────────────────────────── -->
+        <VerticalStackLayout Grid.Row="0" Padding="20,18,20,10" Spacing="2">
+            <Label Text="STEREO VU METER"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   CharacterSpacing="6"
+                   TextColor="#C8C8FF"
+                   HorizontalOptions="Center" />
+            <Label x:Name="StatusLabel"
+                   Text="Listening to system audio..."
+                   FontSize="11"
+                   CharacterSpacing="2"
+                   TextColor="#505090"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <!-- ── Visualizer Canvas ────────────────────────────────────────── -->
+        <Border Grid.Row="1"
+                Margin="16,0"
+                BackgroundColor="#07080F"
+                StrokeThickness="1.5"
+                Stroke="#252550">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10" />
+            </Border.StrokeShape>
+
+            <GraphicsView x:Name="VisualizerCanvas"
+                          HeightRequest="360"
+                          VerticalOptions="Fill"
+                          HorizontalOptions="Fill" />
+        </Border>
+
+        <!-- ── Controls ─────────────────────────────────────────────────── -->
+        <VerticalStackLayout Grid.Row="2" Padding="20,14,20,24" Spacing="12">
+
+            <!-- Sensitivity slider -->
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                <Label Grid.Column="0" Text="SENSITIVITY"
+                       FontSize="11" CharacterSpacing="2"
+                       TextColor="#6060A0" VerticalOptions="Center" />
+                <Slider Grid.Column="1"
+                        x:Name="SensitivitySlider"
+                        Minimum="0.1" Maximum="3.0" Value="1.0"
+                        ThumbColor="#7070FF"
+                        MinimumTrackColor="#4040CC"
+                        MaximumTrackColor="#2A2A50"
+                        ValueChanged="OnSensitivityChanged" />
+                <Label Grid.Column="2" x:Name="SensitivityValueLabel"
+                       Text="1.0×" FontSize="11"
+                       TextColor="#9090CC" VerticalOptions="Center"
+                       WidthRequest="36" />
+            </Grid>
+
+            <!-- Start / Stop button -->
+            <Button x:Name="ToggleButton"
+                    Text="⏹  STOP"
+                    FontSize="13"
+                    FontAttributes="Bold"
+                    CharacterSpacing="2"
+                    BackgroundColor="#1A1A3E"
+                    TextColor="#8080FF"
+                    BorderColor="#3030AA"
+                    BorderWidth="1"
+                    CornerRadius="8"
+                    HeightRequest="46"
+                    Clicked="OnToggleClicked" />
+
+            <!-- Zone legend -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="22">
+                <HorizontalStackLayout Spacing="6">
+                    <BoxView WidthRequest="12" HeightRequest="12" Color="#00E428"
+                             CornerRadius="2" VerticalOptions="Center" />
+                    <Label Text="NORMAL" FontSize="10" CharacterSpacing="1"
+                           TextColor="#3A8A4A" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Spacing="6">
+                    <BoxView WidthRequest="12" HeightRequest="12" Color="#FFD200"
+                             CornerRadius="2" VerticalOptions="Center" />
+                    <Label Text="CAUTION" FontSize="10" CharacterSpacing="1"
+                           TextColor="#8A7A20" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Spacing="6">
+                    <BoxView WidthRequest="12" HeightRequest="12" Color="#FF2314"
+                             CornerRadius="2" VerticalOptions="Center" />
+                    <Label Text="PEAK" FontSize="10" CharacterSpacing="1"
+                           TextColor="#8A3020" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Spacing="6">
+                    <BoxView WidthRequest="12" HeightRequest="12" Color="#00D7FF"
+                             CornerRadius="2" VerticalOptions="Center" />
+                    <Label Text="HOLD" FontSize="10" CharacterSpacing="1"
+                           TextColor="#206A8A" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
